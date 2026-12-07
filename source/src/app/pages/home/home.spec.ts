@@ -20,11 +20,46 @@ describe('HomePage', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.category-bar').length).toBe(4);
-    expect(compiled.querySelectorAll('.profile-tile').length).toBe(3);
+    expect(compiled.querySelectorAll('.profile-tile:not(.join-profile)').length).toBe(3);
+    expect(compiled.querySelectorAll('.join-profile').length).toBe(1);
     expect(compiled.textContent).toContain('Cape Town, Western Cape');
     expect(compiled.textContent).not.toContain('MASSAGE, ON YOUR TERMS');
     expect(compiled.textContent).not.toContain('Find a massage profile near you');
     expect(compiled.textContent).not.toContain('Explore local providers');
+  });
+
+  it('renders one JoinProfile as the final tile in every expanded category', async () => {
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    await Promise.resolve();
+    fixture.detectChanges();
+
+    const categoryBars = fixture.nativeElement.querySelectorAll(
+      '.category-bar',
+    ) as NodeListOf<HTMLButtonElement>;
+    categoryBars.forEach((bar, index) => {
+      if (index > 0) {
+        bar.click();
+      }
+    });
+    fixture.detectChanges();
+
+    const sections = fixture.nativeElement.querySelectorAll('.category-section');
+    const categorySlugs = ['massage', 'sensual', 'healing', 'sports'];
+    expect(sections.length).toBe(4);
+    sections.forEach((section: HTMLElement, index: number) => {
+      const tiles = section.querySelectorAll('.profile-grid > .profile-tile');
+      const joinTiles = section.querySelectorAll('.join-profile');
+      expect(joinTiles.length).toBe(1);
+      expect(tiles[tiles.length - 1]).toBe(joinTiles[0]);
+      expect(joinTiles[0].classList.contains(`category-${categorySlugs[index]}`)).toBe(true);
+      const link = new URL(joinTiles[0].getAttribute('href') ?? '', window.location.origin);
+      expect(link.pathname).toBe('/create-account');
+      expect(link.searchParams.get('category')).toBe(categorySlugs[index]);
+      expect(joinTiles[0].textContent).toContain('Your business here...');
+      expect(joinTiles[0].querySelector('.join-plus-circle')?.textContent?.trim()).toBe('+');
+      expect(joinTiles[0].textContent).toContain('Join');
+    });
   });
 
   it('shows category descriptions and profile counts in category badges', async () => {
@@ -37,9 +72,7 @@ describe('HomePage', () => {
     expect(labels.length).toBe(4);
     expect(labels[0].querySelector('span')?.textContent?.trim()).toBe('Massage');
     expect(labels[1].querySelector('span')?.textContent?.trim()).toBe('Sensual Massage');
-    expect(labels[2].querySelector('span')?.textContent?.trim()).toBe(
-      'Healing/Spiritual Massage',
-    );
+    expect(labels[2].querySelector('span')?.textContent?.trim()).toBe('Healing/Spiritual Massage');
     expect(labels[3].querySelector('span')?.textContent?.trim()).toBe('Sports Massage');
 
     const badges = fixture.nativeElement.querySelectorAll('.category-badge');

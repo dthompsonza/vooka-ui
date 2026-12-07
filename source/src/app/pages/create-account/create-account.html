@@ -4,6 +4,13 @@
     <h1 id="create-account-heading">Create Account</h1>
     @if (userService.currentUser()) {
       <p>Choose an account name. You can add your provider Profiles next.</p>
+      <p class="default-category-note">
+        @if (defaultCategoryName) {
+          Default Profile category: <strong>{{ defaultCategoryName }}</strong>
+        } @else {
+          No default category is set. Choose a category for each Profile.
+        }
+      </p>
       <form (submit)="createAccount($event)">
         <label for="account-name">Account name</label>
         <input
@@ -21,8 +28,15 @@
         <button mat-flat-button type="submit">Create account</button>
       </form>
     } @else {
-      <p>You need to start from the Pricing page to create a demo account.</p>
-      <a mat-flat-button routerLink="/pricing">View Pricing</a>
+      <p>Continue with Google to create your account and add Profiles.</p>
+      <button mat-flat-button type="button" (click)="continueWithGoogle()">
+        Continue with Google
+      </button>
+      @if (defaultCategoryName) {
+        <p class="default-category-note">
+          Default Profile category: <strong>{{ defaultCategoryName }}</strong>
+        </p>
+      }
     }
     <p class="demo-message" role="status">
       Demo preview: account details stay in memory and are cleared when the page reloads.

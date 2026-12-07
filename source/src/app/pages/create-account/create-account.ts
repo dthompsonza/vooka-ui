@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { UserService } from '../../user.service';
+import { isMassageCategorySlug, massageCategoryOptions, UserService } from '../../user.service';
+import type { MassageCategorySlug } from '../../data/mock-vooka-api';
 
 @Component({
-  imports: [MatButtonModule, RouterLink],
+  imports: [MatButtonModule],
   selector: 'app-create-account-page',
   styleUrl: './create-account.scss',
   templateUrl: './create-account.html',
@@ -12,12 +13,24 @@ import { UserService } from '../../user.service';
 export class CreateAccountPage {
   protected accountName: string;
   protected errorMessage = '';
+  protected readonly defaultCategory: MassageCategorySlug | null;
+  protected readonly defaultCategoryName: string | null;
 
   constructor(
     protected readonly userService: UserService,
     private readonly router: Router,
+    route: ActivatedRoute,
   ) {
     this.accountName = userService.currentUser()?.displayName ?? '';
+    const category = route.snapshot.queryParamMap.get('category');
+    this.defaultCategory = isMassageCategorySlug(category) ? category : null;
+    this.defaultCategoryName =
+      massageCategoryOptions.find((option) => option.id === this.defaultCategory)?.name ?? null;
+  }
+
+  protected continueWithGoogle(): void {
+    const user = this.userService.signIn();
+    this.accountName = user.displayName;
   }
 
   protected updateAccountName(event: Event): void {
@@ -36,7 +49,7 @@ export class CreateAccountPage {
       return;
     }
 
-    this.userService.createAccount(name);
+    this.userService.createAccount(name, this.defaultCategory);
     void this.router.navigateByUrl('/profiles/new');
   }
 }

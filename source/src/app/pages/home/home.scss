@@ -126,19 +126,23 @@
 }
 
 .category-massage {
-  background: #789fc1;
+  --category-color: #789fc1;
+  background: var(--category-color);
 }
 
 .category-sensual {
-  background: #c47d77;
+  --category-color: #c47d77;
+  background: var(--category-color);
 }
 
 .category-healing {
-  background: #81ad8d;
+  --category-color: #81ad8d;
+  background: var(--category-color);
 }
 
 .category-sports {
-  background: #a18dbc;
+  --category-color: #a18dbc;
+  background: var(--category-color);
 }
 
 .profile-grid {
@@ -171,6 +175,60 @@
 
 .profile-tile:hover img {
   transform: scale(1.035);
+}
+
+.join-profile-background {
+  filter: blur(7px);
+  transform: scale(1.08);
+}
+
+.join-profile-scrim {
+  inset: 0;
+  background: rgb(9 9 9 / 48%);
+}
+
+.join-profile-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.join-profile-title {
+  color: #fff;
+  font-size: clamp(0.675rem, 1.65vw, 0.8625rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 80%);
+}
+
+.join-profile-action {
+  display: inline-flex;
+  min-width: 68px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 4px;
+  background: var(--category-color, #9b67f5);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.join-plus-circle {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
 }
 
 .tile-scrim {

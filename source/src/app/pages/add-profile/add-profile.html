@@ -15,6 +15,15 @@
           [value]="profileName"
           (input)="updateProfileName($event)"
         />
+        <label for="profile-category">Category</label>
+        <select id="profile-category" name="category" required (change)="updateCategory($event)">
+          <option value="" disabled [selected]="!category">Select a category</option>
+          @for (option of categories; track option.id) {
+            <option [value]="option.id" [selected]="option.id === category">
+              {{ option.name }}
+            </option>
+          }
+        </select>
         @if (errorMessage) {
           <p class="form-message" role="alert">{{ errorMessage }}</p>
         }

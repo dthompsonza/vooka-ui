@@ -28,7 +28,10 @@
           >
             <span class="category-label">
               <span>{{ category.name }}</span>
-              <span class="category-badge" [attr.aria-label]="category.profiles.length + ' profiles'">
+              <span
+                class="category-badge"
+                [attr.aria-label]="category.profiles.length + ' profiles'"
+              >
                 {{ category.profiles.length }}
               </span>
             </span>
@@ -61,6 +64,35 @@
               } @empty {
                 <p class="category-empty">No sample profiles in this category yet.</p>
               }
+              <a
+                class="profile-tile join-profile"
+                routerLink="/create-account"
+                [queryParams]="{ category: category.id }"
+                [class.category-massage]="category.id === 'massage'"
+                [class.category-sensual]="category.id === 'sensual'"
+                [class.category-healing]="category.id === 'healing'"
+                [class.category-sports]="category.id === 'sports'"
+                aria-label="Join VOOKA and create your account"
+                (pointerenter)="handlePointerEnter($event)"
+              >
+                <img
+                  class="join-profile-background"
+                  [src]="
+                    category.profiles[0]?.photoUrl ??
+                    'https://picsum.photos/seed/vooka-join-profile/800/800'
+                  "
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span class="tile-scrim join-profile-scrim" aria-hidden="true"></span>
+                <span class="join-profile-content">
+                  <span class="join-profile-title">Your business here...</span>
+                  <span class="join-profile-action">
+                    <span class="join-plus-circle" aria-hidden="true">+</span>
+                    <span>Join</span>
+                  </span>
+                </span>
+              </a>
             </div>
           }
         </section>
