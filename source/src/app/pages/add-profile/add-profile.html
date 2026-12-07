@@ -1,0 +1,41 @@
+<section class="profile-page" aria-labelledby="add-profile-heading">
+  <div class="profile-card">
+    <p class="eyebrow">PROVIDER PROFILES</p>
+    <h1 id="add-profile-heading">Add a Profile</h1>
+    @if (userService.account()) {
+      <p>Profiles are public presences associated with your account.</p>
+      <form (submit)="addProfile($event)">
+        <label for="profile-name">Profile name</label>
+        <input
+          id="profile-name"
+          name="profileName"
+          type="text"
+          required
+          maxlength="80"
+          [value]="profileName"
+          (input)="updateProfileName($event)"
+        />
+        @if (errorMessage) {
+          <p class="form-message" role="alert">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button type="submit">Add Profile</button>
+      </form>
+      <h2>Your Profiles</h2>
+      @if (userService.profiles().length) {
+        <ul>
+          @for (profile of userService.profiles(); track profile.id) {
+            <li>{{ profile.name }}</li>
+          }
+        </ul>
+      } @else {
+        <p>No Profiles added yet.</p>
+      }
+    } @else {
+      <p>Create an account before adding a Profile.</p>
+      <a mat-flat-button routerLink="/create-account">Create Account</a>
+    }
+    <p class="demo-message" role="status">
+      Demo preview: profile details stay in memory and are cleared when the page reloads.
+    </p>
+  </div>
+</section>

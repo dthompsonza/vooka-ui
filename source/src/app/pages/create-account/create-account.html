@@ -1,0 +1,31 @@
+<section class="account-page" aria-labelledby="create-account-heading">
+  <div class="account-card">
+    <p class="eyebrow">FREE ACCOUNT</p>
+    <h1 id="create-account-heading">Create Account</h1>
+    @if (userService.currentUser()) {
+      <p>Choose an account name. You can add your provider Profiles next.</p>
+      <form (submit)="createAccount($event)">
+        <label for="account-name">Account name</label>
+        <input
+          id="account-name"
+          name="accountName"
+          type="text"
+          required
+          maxlength="80"
+          [value]="accountName"
+          (input)="updateAccountName($event)"
+        />
+        @if (errorMessage) {
+          <p class="form-message" role="alert">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button type="submit">Create account</button>
+      </form>
+    } @else {
+      <p>You need to start from the Pricing page to create a demo account.</p>
+      <a mat-flat-button routerLink="/pricing">View Pricing</a>
+    }
+    <p class="demo-message" role="status">
+      Demo preview: account details stay in memory and are cleared when the page reloads.
+    </p>
+  </div>
+</section>

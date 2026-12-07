@@ -9,6 +9,12 @@ export const routes: Routes = [
     title: 'Browse massage profiles | VOOKA',
   },
   {
+    path: 'profiles/new',
+    loadComponent: () =>
+      import('./pages/add-profile/add-profile').then((page) => page.AddProfilePage),
+    title: 'Add a profile | VOOKA',
+  },
+  {
     path: 'profiles/:id',
     loadComponent: () =>
       import('./pages/profile-detail/profile-detail').then((page) => page.ProfileDetailPage),
@@ -18,6 +24,17 @@ export const routes: Routes = [
     path: 'about',
     loadComponent: () => import('./pages/about/about').then((page) => page.AboutPage),
     title: 'About VOOKA',
+  },
+  {
+    path: 'pricing',
+    loadComponent: () => import('./pages/pricing/pricing').then((page) => page.PricingPage),
+    title: 'Pricing | VOOKA',
+  },
+  {
+    path: 'create-account',
+    loadComponent: () =>
+      import('./pages/create-account/create-account').then((page) => page.CreateAccountPage),
+    title: 'Create account | VOOKA',
   },
   {
     path: 'sign-in',

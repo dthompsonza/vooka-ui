@@ -15,11 +15,19 @@
       >
       <a mat-button routerLink="/browse" routerLinkActive="active-link">Browse</a>
       <a mat-button routerLink="/about" routerLinkActive="active-link">About</a>
+      <a mat-button routerLink="/pricing" routerLinkActive="active-link">Pricing</a>
+      @if (userService.account()) {
+        <a mat-button routerLink="/profiles/new" routerLinkActive="active-link">Add profile</a>
+      }
     </nav>
 
     <span class="toolbar-spacer"></span>
 
-    <a class="auth-link" mat-button routerLink="/sign-in">Sign in</a>
+    @if (userService.currentUser(); as currentUser) {
+      <span class="auth-link signed-in" aria-label="Signed in">{{ currentUser.displayName }}</span>
+    } @else {
+      <button class="auth-link" mat-button type="button" (click)="signIn()">Sign in</button>
+    }
     <button
       class="mobile-menu"
       mat-icon-button
@@ -33,8 +41,16 @@
       <a mat-menu-item routerLink="/">Near me</a>
       <a mat-menu-item routerLink="/browse">Browse by area</a>
       <a mat-menu-item routerLink="/about">About</a>
+      <a mat-menu-item routerLink="/pricing">Pricing</a>
       <a mat-menu-item routerLink="/therapists">For therapists</a>
-      <a mat-menu-item routerLink="/sign-in">Sign in</a>
+      @if (userService.account()) {
+        <a mat-menu-item routerLink="/profiles/new">Add profile</a>
+      }
+      @if (userService.currentUser(); as currentUser) {
+        <button mat-menu-item disabled>{{ currentUser.displayName }}</button>
+      } @else {
+        <button mat-menu-item type="button" (click)="signIn()">Sign in</button>
+      }
     </mat-menu>
   </div>
 </mat-toolbar>

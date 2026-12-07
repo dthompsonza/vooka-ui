@@ -1,0 +1,62 @@
+<section class="pricing-page" aria-labelledby="pricing-heading">
+  <p class="eyebrow">FOR PROVIDERS</p>
+  <h1 id="pricing-heading">Pricing</h1>
+  <p class="pricing-intro">
+    Start with a free account. Future pricing will be informed by how VOOKA helps generate leads.
+  </p>
+
+  <div class="pricing-options">
+    <article class="pricing-card free-plan" aria-labelledby="free-plan-heading">
+      <span class="plan-badge">Default</span>
+      <h2 id="free-plan-heading">Free</h2>
+      <p class="plan-price">Free</p>
+      <p class="plan-terms">
+        Your account is free until a reasonable amount of user interactions has been reached to
+        establish viable lead generation.
+      </p>
+      <button mat-flat-button type="button" class="join-button" (click)="joinFree()">Join</button>
+    </article>
+
+    <article class="pricing-card paid-plan" aria-labelledby="paid-plan-heading">
+      <span class="plan-badge">Unavailable</span>
+      <h2 id="paid-plan-heading">Paid</h2>
+      <p class="plan-price">Paid</p>
+      <p class="plan-terms">
+        Pricing structures to be determined based on interaction data collected.
+      </p>
+      <button mat-flat-button type="button" class="join-button" disabled>Join</button>
+    </article>
+  </div>
+</section>
+
+@if (registerOpen) {
+  <div class="modal-backdrop" (click)="closeRegister()" (keydown.escape)="closeRegister()">
+    <section
+      class="register-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="register-heading"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        mat-button
+        class="modal-close"
+        type="button"
+        aria-label="Close registration"
+        (click)="closeRegister()"
+      >
+        Close
+      </button>
+      <p class="eyebrow">JOIN VOOKA</p>
+      <h2 id="register-heading">Create your account</h2>
+      <p>Continue with Google to start your free account.</p>
+      <button mat-flat-button type="button" (click)="continueWithGoogle()">
+        Continue with Google
+      </button>
+      <p class="demo-message" role="status">
+        Demo preview: Google authentication is simulated and no account data is saved.
+      </p>
+    </section>
+  </div>
+}

@@ -1,0 +1,26 @@
+import { TestBed } from '@angular/core/testing';
+import { UserService } from './user.service';
+
+describe('UserService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+  });
+
+  it('creates a temporary user, account, and provider profile', () => {
+    const service = TestBed.inject(UserService);
+    const user = service.signIn();
+    service.createAccount('Sample Practice');
+    const profile = service.addProfile('Sample Profile');
+
+    expect(user.displayName).toContain('Demo User');
+    expect(service.currentUser()?.id).toBe(user.id);
+    expect(service.account()?.name).toBe('Sample Practice');
+    expect(service.profiles()).toEqual([profile]);
+  });
+
+  it('reuses the current mock user until the page state is reset', () => {
+    const service = TestBed.inject(UserService);
+
+    expect(service.signIn()).toBe(service.signIn());
+  });
+});

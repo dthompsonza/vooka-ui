@@ -1,0 +1,76 @@
+.account-page {
+  display: grid;
+  min-height: 65vh;
+  place-items: center;
+  padding: 36px 16px 72px;
+}
+
+.account-card {
+  width: min(100%, 520px);
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid #343434;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+h1 {
+  margin: 10px 0;
+  color: #9b67f5;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+
+.account-card > p:not(.eyebrow, .demo-message) {
+  line-height: 1.6;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #454545;
+  border-radius: 4px;
+  background: #090909;
+  color: #fff;
+  font: inherit;
+}
+
+button,
+a[mat-flat-button] {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 4px;
+}
+
+.form-message {
+  margin: 0;
+  color: #ffb4ab;
+}
+
+.demo-message {
+  margin: 20px 0 0;
+  padding: 12px;
+  border-radius: 4px;
+  background: #171717;
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
