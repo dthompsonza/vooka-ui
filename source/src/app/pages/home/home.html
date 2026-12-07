@@ -1,0 +1,72 @@
+<section class="discovery-page" aria-label="Discover massage profiles">
+  @if (data(); as homeData) {
+    <div class="location-card">
+      <span class="location-mark" aria-hidden="true">⌖</span>
+      <span class="location-label">
+        <span class="location-caption">Sample search area</span>
+        <strong>{{ homeData.sampleLocation }}</strong>
+      </span>
+      <a mat-button routerLink="/browse">Choose an area</a>
+    </div>
+  }
+
+  @if (data(); as homeData) {
+    <section class="category-list" aria-label="Massage categories">
+      @for (category of homeData.categories; track category.id) {
+        <section class="category-section">
+          <button
+            mat-button
+            class="category-bar"
+            [class.category-massage]="category.id === 'massage'"
+            [class.category-sensual]="category.id === 'sensual'"
+            [class.category-healing]="category.id === 'healing'"
+            [class.category-sports]="category.id === 'sports'"
+            [class.category-expanded]="isExpanded(category.id)"
+            [attr.aria-expanded]="isExpanded(category.id)"
+            (click)="toggleCategory(category.id)"
+            (pointerenter)="handlePointerEnter($event)"
+          >
+            <span class="category-label">
+              <span>{{ category.name }}</span>
+              <span class="category-badge" [attr.aria-label]="category.profiles.length + ' profiles'">
+                {{ category.profiles.length }}
+              </span>
+            </span>
+          </button>
+
+          @if (isExpanded(category.id)) {
+            <div class="profile-grid">
+              @for (profile of category.profiles; track profile.id) {
+                <a
+                  class="profile-tile"
+                  [routerLink]="['/profiles', profile.id]"
+                  [attr.aria-label]="'View ' + profile.name + '’s profile'"
+                  (pointerenter)="handlePointerEnter($event)"
+                >
+                  <img
+                    [src]="profile.photoUrl"
+                    [alt]="'Illustration for sample profile ' + profile.name"
+                  />
+                  <span class="tile-scrim"></span>
+                  <span
+                    class="profile-tagline"
+                    [class.tagline-fading]="taglinesFading()"
+                    [class.tagline-revealing]="taglinesRevealing()"
+                    [style.--tagline-fade-duration]="getTaglineFadeDuration(profile.id) + 'ms'"
+                  >
+                    {{ profile.tagline }}
+                  </span>
+                  <span class="profile-name">{{ profile.name }}</span>
+                </a>
+              } @empty {
+                <p class="category-empty">No sample profiles in this category yet.</p>
+              }
+            </div>
+          }
+        </section>
+      }
+    </section>
+  } @else {
+    <p class="loading-copy" role="status">Loading sample profiles…</p>
+  }
+</section>
